@@ -1,0 +1,965 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex,nofollow">
+<title>Suncoast Center · Stakeholder Brand Assessment · Skyway Media</title>
+<link rel="icon" type="image/svg+xml" href="./favicon.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600&family=Nunito+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --cobalt:#2660B8;
+    --cobalt-deep:#1B4A94;
+    --marigold:#F2B01E;
+    --sand:#DCC7A0;
+    --paper:#FBF8F2;
+    --white:#FFFFFF;
+    --ink:#1A2744;
+    --ink2:rgba(26,39,68,.74);
+    --ink3:rgba(26,39,68,.52);
+    --rule:rgba(26,39,68,.14);
+    --rule2:rgba(26,39,68,.08);
+    --serif:'Fraunces',Georgia,serif;
+    --sans:'Nunito Sans',Helvetica,Arial,sans-serif;
+    --shadow:0 10px 30px rgba(26,39,68,.08);
+  }
+  *{margin:0;padding:0;box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{
+    background:
+      radial-gradient(1200px 480px at 100% -10%, rgba(242,176,30,.16), transparent 55%),
+      radial-gradient(900px 420px at -10% 0%, rgba(38,96,184,.10), transparent 50%),
+      var(--paper);
+    color:var(--ink);
+    font-family:var(--sans);
+    min-height:100vh;
+    display:flex;
+    flex-direction:column;
+    -webkit-font-smoothing:antialiased;
+    font-size:17px;
+    line-height:1.6;
+  }
+  button,input,textarea{font-family:var(--sans)}
+  button{cursor:pointer}
+  a{color:inherit}
+  .skip{position:absolute;left:-999px;top:8px;background:var(--cobalt);color:#fff;padding:8px 12px;z-index:20}
+  .skip:focus{left:8px}
+
+  .stripe{height:8px;display:flex;flex:none}
+  .stripe span{flex:1}
+  .stripe .c{background:var(--cobalt)}
+  .stripe .m{background:var(--marigold)}
+  .stripe .s{background:var(--sand)}
+
+  .wrap{width:min(980px,92vw);margin:0 auto}
+  .topbar{display:flex;justify-content:space-between;align-items:center;gap:16px;padding:22px 0 0}
+  .brand{display:flex;align-items:center;gap:12px}
+  .mark{width:42px;height:42px;flex:none}
+  .brand .who{font-family:var(--serif);font-size:18px;line-height:1.2}
+  .brand .who small{display:block;font-family:var(--sans);font-size:12px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--cobalt-deep);margin-top:3px}
+  .heritage{font-size:12px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--ink3);text-align:right}
+
+  .prog{margin:20px auto 0}
+  .prog .track{height:6px;background:rgba(38,96,184,.12);border-radius:99px;overflow:hidden}
+  .prog .bar{height:6px;width:0;background:linear-gradient(90deg,var(--cobalt),var(--marigold));transition:width .4s cubic-bezier(.22,.61,.36,1)}
+  .prog .meta{display:flex;justify-content:space-between;gap:12px;margin-top:10px;font-size:12px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--ink3)}
+  .steps{display:flex;gap:6px;flex-wrap:wrap;margin-top:12px}
+  .steps span{font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;padding:5px 8px;border-radius:99px;border:1px solid var(--rule);color:var(--ink3);background:rgba(255,255,255,.6)}
+  .steps span.on{background:var(--cobalt);border-color:var(--cobalt);color:#fff}
+  .steps span.done{background:rgba(242,176,30,.22);border-color:rgba(242,176,30,.5);color:var(--ink)}
+
+  .stage{flex:1;padding:28px 0 56px}
+  .screen{display:none}
+  .screen.on{display:block;animation:rise .4s cubic-bezier(.22,.61,.36,1) both}
+  @keyframes rise{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+
+  .eyebrow{font-size:12px;font-weight:700;letter-spacing:.18em;text-transform:uppercase;color:var(--cobalt-deep);display:flex;align-items:center;gap:12px;margin-bottom:16px}
+  .eyebrow::before{content:"";width:28px;height:2px;background:var(--marigold);flex:none}
+  h1{font-family:var(--serif);font-weight:500;font-size:clamp(32px,5vw,52px);line-height:1.12}
+  h1 em{font-style:italic;color:var(--cobalt)}
+  h2.q{font-family:var(--serif);font-weight:500;font-size:clamp(26px,3.4vw,38px);line-height:1.22;max-width:820px}
+  .lede{color:var(--ink2);font-size:18px;max-width:680px;margin-top:18px}
+  .hint{color:var(--ink2);font-size:16px;margin-top:10px}
+  .hint b{color:var(--cobalt-deep)}
+
+  .card{
+    background:var(--white);
+    border:1px solid var(--rule);
+    border-radius:18px;
+    padding:22px 22px 20px;
+    margin-top:22px;
+    box-shadow:var(--shadow);
+  }
+  .card h3{font-family:var(--serif);font-weight:500;font-size:22px;line-height:1.3;margin-bottom:8px}
+  .qnum{display:inline-block;font-family:var(--sans);font-size:11px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--cobalt-deep);margin-bottom:8px}
+  .req{color:#9A3412}
+
+  .fields{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:8px}
+  .field.wide{grid-column:1 / -1}
+  .field label{display:block;font-size:12px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--ink3);margin-bottom:8px}
+  .field input,.field textarea,.other-input{
+    width:100%;padding:14px 15px;background:#fff;border:1px solid var(--rule);border-radius:12px;
+    color:var(--ink);font-size:17px
+  }
+  .field textarea{min-height:110px;resize:vertical}
+  .other-wrap{margin-top:12px}
+  .field input:focus,.field textarea:focus,.other-input:focus{outline:2px solid var(--cobalt);border-color:transparent}
+  .error{color:#9A3412;font-size:14px;font-weight:700;margin-top:8px;display:none}
+  .error.on{display:block}
+
+  .opts{display:grid;gap:10px;margin-top:14px}
+  .opts.two{grid-template-columns:1fr 1fr}
+  .opts.three{grid-template-columns:repeat(3,1fr)}
+  .opt{
+    position:relative;text-align:left;background:#fff;border:1px solid var(--rule);border-radius:14px;
+    color:var(--ink);padding:15px 46px 15px 16px;font-size:16px;line-height:1.45;
+    transition:border-color .15s ease,box-shadow .15s ease,transform .15s ease,background .15s ease
+  }
+  .opt:hover{border-color:rgba(38,96,184,.45);box-shadow:0 6px 16px rgba(26,39,68,.08);transform:translateY(-1px)}
+  .opt:focus-visible{outline:2px solid var(--cobalt);outline-offset:2px}
+  .opt[aria-pressed="true"]{border-color:var(--cobalt);background:rgba(38,96,184,.08);box-shadow:inset 0 0 0 1px var(--cobalt)}
+  .opt .tick{
+    position:absolute;right:14px;top:50%;transform:translateY(-50%);
+    width:22px;height:22px;border:1px solid rgba(26,39,68,.28);border-radius:50%;
+    display:flex;align-items:center;justify-content:center;font-size:12px;background:#fff
+  }
+  .opt[aria-pressed="true"] .tick{background:var(--marigold);border-color:var(--marigold);color:var(--ink)}
+  .opt .tick i{opacity:0;font-style:normal;font-weight:700}
+  .opt[aria-pressed="true"] .tick i{opacity:1}
+  .opt .sub{display:block;color:var(--ink2);font-size:14px;margin-top:4px}
+  .pills{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+  .pill{
+    border:1px solid var(--rule);background:#fff;border-radius:99px;padding:10px 14px;font-size:15px;font-weight:600;color:var(--ink)
+  }
+  .pill[aria-pressed="true"]{background:var(--cobalt);border-color:var(--cobalt);color:#fff}
+  .pill:focus-visible{outline:2px solid var(--marigold);outline-offset:2px}
+  .cap{font-size:13px;font-weight:700;color:var(--ink3);margin-top:10px}
+
+  .scale{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;margin-top:14px}
+  .scale button{
+    min-height:52px;border:1px solid var(--rule);background:#fff;border-radius:12px;font-weight:700;font-size:16px;color:var(--ink)
+  }
+  .scale button[aria-pressed="true"]{background:var(--cobalt);border-color:var(--cobalt);color:#fff}
+  .scale button:focus-visible{outline:2px solid var(--marigold);outline-offset:2px}
+  .scale-ends{display:flex;justify-content:space-between;gap:12px;margin-top:8px;font-size:13px;font-weight:700;color:var(--ink3)}
+
+  .slider-block{margin-top:8px}
+  .slider-labels{display:flex;justify-content:space-between;gap:16px;font-weight:700;font-size:15px}
+  .slider-labels span:last-child{text-align:right}
+  input[type=range].dial{
+    appearance:none;width:100%;height:28px;background:transparent;margin-top:8px
+  }
+  input[type=range].dial::-webkit-slider-runnable-track{background:linear-gradient(90deg,var(--sand),var(--cobalt));border-radius:99px;height:8px}
+  input[type=range].dial::-moz-range-track{background:linear-gradient(90deg,var(--sand),var(--cobalt));border-radius:99px;height:8px}
+  input[type=range].dial::-webkit-slider-thumb{
+    appearance:none;width:24px;height:24px;border-radius:50%;background:var(--marigold);
+    border:3px solid #fff;margin-top:-8px;box-shadow:0 1px 8px rgba(26,39,68,.28);cursor:grab
+  }
+  input[type=range].dial::-moz-range-thumb{
+    width:20px;height:20px;border-radius:50%;background:var(--marigold);
+    border:3px solid #fff;box-shadow:0 1px 8px rgba(26,39,68,.28);cursor:grab
+  }
+  .dial-read{margin-top:6px;font-size:13px;font-weight:700;color:var(--cobalt-deep)}
+
+  .rank-slots{display:grid;gap:8px;margin:14px 0}
+  .slot{
+    display:flex;align-items:center;gap:12px;border:1px dashed var(--rule);border-radius:12px;padding:12px 14px;background:rgba(220,199,160,.18);min-height:52px
+  }
+  .slot b{width:28px;height:28px;border-radius:50%;background:var(--cobalt);color:#fff;display:flex;align-items:center;justify-content:center;font-size:13px}
+  .slot span{flex:1;color:var(--ink2)}
+  .slot.filled span{color:var(--ink);font-weight:700}
+  .slot button{border:0;background:none;color:var(--cobalt-deep);font-weight:700}
+
+  .swatches{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:14px}
+  .swatch{border:1px solid var(--rule);border-radius:14px;overflow:hidden;background:#fff;text-align:left;padding:0}
+  .swatch .fill{display:block;height:64px}
+  .swatch .lab{display:block;padding:10px 12px;font-size:14px;font-weight:700}
+  .swatch[aria-pressed="true"]{box-shadow:inset 0 0 0 2px var(--cobalt);border-color:var(--cobalt)}
+
+  .nav{display:flex;justify-content:space-between;align-items:center;gap:14px;margin-top:28px}
+  .btn{
+    border:1px solid var(--rule);background:#fff;color:var(--ink2);
+    padding:14px 22px;font-size:13px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;border-radius:12px
+  }
+  .btn:hover:not(:disabled){color:var(--ink);border-color:rgba(26,39,68,.4)}
+  .btn.primary{background:var(--cobalt);border-color:var(--cobalt);color:#fff}
+  .btn.primary:hover:not(:disabled){background:var(--cobalt-deep)}
+  .btn:disabled{opacity:.38;cursor:not-allowed}
+  .btn.big{padding:16px 28px;font-size:14px}
+  .keys{margin-top:12px;font-size:13px;color:var(--ink3)}
+
+  .review .row{display:grid;grid-template-columns:220px 1fr;gap:12px;padding:12px 0;border-bottom:1px solid var(--rule2)}
+  .review .k{font-size:12px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--ink3);padding-top:3px}
+  .review .v{color:var(--ink)}
+  .note{
+    border-left:4px solid var(--marigold);background:rgba(242,176,30,.14);
+    padding:16px 18px;border-radius:0 12px 12px 0;margin-top:18px;color:var(--ink)
+  }
+  .thanks .actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
+  .status{margin-top:14px;font-weight:700}
+
+  footer{padding:0 0 28px;color:var(--ink3);font-size:13px}
+  footer .in{display:flex;justify-content:space-between;gap:12px;border-top:1px solid var(--rule);padding-top:16px}
+
+  @media(max-width:820px){
+    .opts.two,.opts.three,.fields,.swatches{grid-template-columns:1fr 1fr}
+    .heritage{display:none}
+    .review .row{grid-template-columns:1fr}
+  }
+  @media(max-width:560px){
+    .opts.two,.opts.three,.fields,.swatches,.scale{grid-template-columns:1fr}
+    .topbar{align-items:flex-start}
+    .nav{flex-direction:column-reverse;align-items:stretch}
+    .btn{width:100%}
+  }
+  @media (prefers-reduced-motion:reduce){
+    *,*:before,*:after{animation:none!important;transition:none!important;scroll-behavior:auto!important}
+  }
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to assessment</a>
+<div class="stripe" aria-hidden="true"><span class="c"></span><span class="m"></span><span class="s"></span></div>
+
+<header class="wrap topbar">
+  <div class="brand">
+    <svg class="mark" viewBox="0 0 64 64" aria-hidden="true">
+      <rect width="64" height="64" rx="14" fill="#2660B8"/>
+      <circle cx="46" cy="16" r="7" fill="#F2B01E"/>
+      <path d="M32 34c-6-12-18-16-22-10-3 5 2 12 10 14 4 1 8 0 12-4 4 4 8 5 12 4 8-2 13-9 10-14-4-6-16-2-22 10Z" fill="#F7F1E4"/>
+      <path d="M32 34c-2 8-2 14 0 20 2-6 2-12 0-20Z" fill="#DCC7A0"/>
+    </svg>
+    <div class="who">Suncoast Center <small>Stakeholder Brand Assessment · Skyway Media</small></div>
+  </div>
+  <div class="heritage">Serving Pinellas County since 1944</div>
+</header>
+
+<div class="wrap prog" id="progressWrap" hidden>
+  <div class="track" aria-hidden="true"><div class="bar" id="progressBar"></div></div>
+  <div class="meta"><span id="progressLabel">Section 1 of 7</span><span id="progressTime">About 10–15 minutes</span></div>
+  <div class="steps" id="stepPills" aria-hidden="true"></div>
+</div>
+
+<main class="stage wrap" id="main">
+  <section class="screen on" id="s-intro" aria-labelledby="introTitle">
+    <div class="eyebrow">Suncoast Center × Skyway Media</div>
+    <h1 id="introTitle">Help us <em>elevate</em> how Pinellas meets Suncoast.</h1>
+    <p class="lede">This stakeholder assessment builds on the completed October 2026 brand archetype: Caregiver at the core, with Magician and Everyman as the twin influences. We are not rediscovering who Suncoast is. We are asking how that identity should look, sound, and welcome people next.</p>
+    <p class="lede">Seven short sections. About 10–15 minutes. Your answers stay with Skyway Media and the Suncoast team.</p>
+    <div class="card">
+      <h3>Where good changes happen.</h3>
+      <p class="hint">A Caregiver’s hands. A neighbor’s open door. Serving Pinellas County since 1944.</p>
+    </div>
+    <div class="nav">
+      <span></span>
+      <button class="btn primary big" id="startBtn" type="button">Begin the assessment</button>
+    </div>
+    <p class="keys">Keyboard: Enter or → to continue, ← to go back.</p>
+  </section>
+
+  <section class="screen" id="s-quiz" aria-live="polite"></section>
+
+  <section class="screen review" id="s-review">
+    <div class="eyebrow">Review</div>
+    <h2 class="q">Does this look right?</h2>
+    <p class="hint">Tap a section heading if you want to change an answer, then submit.</p>
+    <div id="reviewBody"></div>
+    <div class="note" id="endpointNote" hidden></div>
+    <p class="error" id="submitError"></p>
+    <div class="nav">
+      <button class="btn" id="reviewBack" type="button">Back</button>
+      <button class="btn primary big" id="submitBtn" type="button">Submit assessment</button>
+    </div>
+  </section>
+
+  <section class="screen thanks" id="s-thanks">
+    <div class="eyebrow">Received</div>
+    <h1>Thank you.</h1>
+    <p class="lede">Your perspective helps Suncoast keep the door open for every neighbor in Pinellas, and helps Skyway shape a brand that feels like the people who do this work.</p>
+    <div class="note" id="thanksNote"></div>
+    <p class="status" id="thanksStatus"></p>
+    <div class="actions">
+      <button class="btn primary" id="copyBtn" type="button">Copy my answers</button>
+      <button class="btn" id="downloadBtn" type="button">Download my answers</button>
+    </div>
+    <div id="thanksRecap" class="review" style="margin-top:28px"></div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap in">
+    <span><b>Skyway Media</b> · 1029 Central Ave STE 200, St. Petersburg, FL</span>
+    <span>Serving Pinellas County since 1944</span>
+  </div>
+</footer>
+
+<script>
+const APPS_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbxiJ8WZoAkhZ1FaN3sinVjlZeO8FjrFIL7itQ6MIiXMTYtydTATRhWgn_ezj0lCEkqQ/exec";
+
+const SECTIONS = [
+  {id:1, label:"Who's answering"},
+  {id:2, label:"Seen now"},
+  {id:3, label:"Voice"},
+  {id:4, label:"Visual"},
+  {id:5, label:"Family"},
+  {id:6, label:"Website"},
+  {id:7, label:"Last word"}
+];
+
+const FIELD_KEYS = [
+  "submitted_at","name","email","role","connection","tenure","find_today","outside_description",
+  "three_year_vision","imp_first_name","imp_broader_community","imp_essential_resource","imp_proud_to_refer",
+  "slider_neighbor_institution","slider_plain_clinical","slider_calm_urgent","slider_specific_inspirational",
+  "slider_warm_straight_vs_soft","slider_credentials_quiet_vs_upfront","voice_line_pick","front_door_pick",
+  "words_lean_in","words_miss_mark","must_stay","evolution_scale","visual_direction","visual_direction_mix_note",
+  "colors_feel","colors_off_table","imagery_style","zero_suicide_relation","art_heals_feel","brand_family_ties",
+  "top3_audiences","five_sec_takeaway","spanish_priority","think_first","never_lose","anything_else"
+];
+
+const STEPS = [
+  {
+    id:"who", section:1, title:"Who's answering",
+    intro:"A few details so we know whose view this is.",
+    questions:[
+      {key:"name", type:"text", n:"1", label:"Your name", required:true, autocomplete:"name"},
+      {key:"email", type:"email", n:"2", label:"Email", required:true, autocomplete:"email"},
+      {key:"role", type:"single", n:"3", label:"Role / department", options:[
+        "Leadership","Clinical / program staff","Development / communications","Board",
+        "Zero Suicide of Pinellas team","Community partner","Other"
+      ], other:true},
+      {key:"connection", type:"multi", n:"4", label:"Connection to Suncoast", hint:"Choose all that apply.", options:[
+        "I work here","I serve on the Board","I work with Zero Suicide of Pinellas",
+        "I support Art Heals","Community partner","Other"
+      ], other:true},
+      {key:"tenure", type:"single", n:"5", label:"How long have you been connected?", options:[
+        "Under 2 years","2–10 years","More than 10 years","Lifelong Pinellas neighbor"
+      ]}
+    ]
+  },
+  {
+    id:"seen", section:2, title:"How Suncoast is seen now, and where it's going",
+    intro:"Think about a neighbor, not an insider.",
+    questions:[
+      {key:"find_today", type:"single", n:"6", label:"If a neighbor needed help today, how would they most likely find Suncoast?", options:[
+        "Word of mouth or a referral","Google","A school, doctor, or agency",
+        "They probably wouldn't know to look","Not sure"
+      ]},
+      {key:"outside_description", type:"single", n:"7", label:"Which is closest to how people outside Suncoast describe it today?", options:[
+        "The place you go when things are really bad",
+        "A trusted local nonprofit you hear about from someone you know",
+        "Mostly for serious mental illness or addiction",
+        "I'm not sure people outside know what we do",
+        "Other"
+      ], other:true},
+      {key:"three_year_vision", type:"single", n:"8", label:"In three years, which should be true?", options:[
+        "Pinellas thinks of Suncoast first, before a crisis",
+        "People know we serve every age and every challenge",
+        "Families, fee-based clients, and donors all see us as a first call",
+        "All of these"
+      ]},
+      {key:"imp_first_name", type:"rating", n:"9a", label:"Be the first name people think of, before a crisis", hint:"1 is lower priority, 5 is essential."},
+      {key:"imp_broader_community", type:"rating", n:"9b", label:"Show we serve a broader community than severe mental illness and addiction"},
+      {key:"imp_essential_resource", type:"rating", n:"9c", label:"Feel like an essential community resource"},
+      {key:"imp_proud_to_refer", type:"rating", n:"9d", label:"Make people proud to refer, choose our services, donate, or be associated with us"}
+    ]
+  },
+  {
+    id:"voice-dials", section:3, title:"Personality and voice",
+    intro:"The archetype is already set. These dials tell us how far to lean. 1 is the left side, 5 is the right.",
+    questions:[
+      {key:"slider_neighbor_institution", type:"slider", n:"10", label:"Where should the voice sit?", left:"Neighbor", right:"Institution"},
+      {key:"slider_plain_clinical", type:"slider", n:"11", label:"How plain should the language be?", left:"Plain-spoken", right:"Clinical"},
+      {key:"slider_calm_urgent", type:"slider", n:"12", label:"What energy should people feel?", left:"Calm", right:"Urgent"},
+      {key:"slider_specific_inspirational", type:"slider", n:"13", label:"What kind of proof should we use?", left:"Specific stories", right:"Inspirational lines"},
+      {key:"slider_warm_straight_vs_soft", type:"slider", n:"14", label:"How should warmth and truth sit together?", left:"Warm but straight about the truth", right:"Soft and reassuring"},
+      {key:"slider_credentials_quiet_vs_upfront", type:"slider", n:"15", label:"How should credentials show up?", left:"Credentials said quietly", right:"Credentials up front"}
+    ]
+  },
+  {
+    id:"voice-lines", section:3, title:"Lines that sound like Suncoast",
+    intro:"These lines come from the October archetype report.",
+    questions:[
+      {key:"voice_line_pick", type:"single", n:"16", label:"Which line sounds most like Suncoast?", cards:true, options:[
+        {value:"A welcoming", title:"A · Welcoming", sub:"You don't need a referral, a diagnosis, or a reason. You need to come in."},
+        {value:"B caring", title:"B · Caring", sub:"Whatever brought you here, we've helped someone through it before. We'll help you through it too."},
+        {value:"C transformative", title:"C · Transformative", sub:"Six months ago she couldn't get her son to school. Last week she chaired the parent group."},
+        {value:"D straight", title:"D · Straight", sub:"Here is what the first visit looks like, what it costs, and what we'll ask you. No surprises."}
+      ]},
+      {key:"front_door_pick", type:"single", n:"17", label:"Which front-door line should people see first?", cards:true, options:[
+        {value:"Every age. Every challenge. One door. If you live in Pinellas, it's open to you.", title:"Every age. Every challenge. One door.", sub:"If you live in Pinellas, it's open to you."},
+        {value:"Everyone welcome. Good change inside.", title:"Everyone welcome. Good change inside."},
+        {value:"Every age. Every challenge. One door, and it is open.", title:"Every age. Every challenge. One door, and it is open."},
+        {value:"Eighty years of good changes, and we are still here for the next one.", title:"Eighty years of good changes, and we are still here for the next one."},
+        {value:"Keep \"Where good changes happen\" as the first line people see", title:"Keep “Where good changes happen”", sub:"Keep the current tagline as the first line people see."}
+      ]},
+      {key:"words_lean_in", type:"multi", n:"18a", label:"Which words or ideas should we lean into?", hint:"Pick up to 3.", max:3, pills:true, options:[
+        "We accept everyone","Every age. Every challenge.","Where good changes happen",
+        "Kind neighbor","Here since 1944","Plain, first-name language",
+        "Specific stories of change","No wrong door","The whole continuum of care"
+      ]},
+      {key:"words_miss_mark", type:"multi", n:"18b", label:"Which words or ideas miss the mark?", hint:"Pick up to 3.", max:3, pills:true, options:[
+        "Compassionate care as the lead line","Your path to healing starts here","Hope and better tomorrows",
+        "Clinical jargon","Miracle language","Intake-form cold",
+        "Trophy-wall credentials","Soft reassurance that skips the truth","Eligibility first"
+      ]}
+    ]
+  },
+  {
+    id:"visual", section:4, title:"Visual direction and heritage",
+    intro:"Keep what people already recognize. Then tell us how far the look should evolve.",
+    questions:[
+      {key:"must_stay", type:"multi", n:"19", label:"What must stay recognizable?", hint:"Choose all that apply.", pills:true, options:[
+        "The name Suncoast Center","The butterfly","The sun","The tagline","Cobalt, marigold, and sand"
+      ]},
+      {key:"evolution_scale", type:"slider", n:"20", label:"How far should the look evolve while those stay?", left:"Keep very close", right:"Clearly elevated, still carrying butterfly, sun, and name"},
+      {key:"visual_direction", type:"single", n:"21", label:"Which visual direction feels most like Suncoast?", cards:true, options:[
+        {value:"A The open house", title:"A · The open house", sub:"A warm sand field, cobalt type, marigold as light. Photographed in real Pinellas rooms. Signage that reads like a front porch."},
+        {value:"B Metamorphosis", title:"B · Metamorphosis", sub:"Good changes, made visible. Refine the butterfly already on the buildings, with cobalt-to-marigold light."},
+        {value:"C Civic modern", title:"C · Civic modern", sub:"Cobalt and white, a confident grid, marigold as a thin rule. The trusted institution, lightly worn."},
+        {value:"A mix", title:"A mix", sub:"Tell us which parts of each direction should travel together."}
+      ]},
+      {key:"visual_direction_mix_note", type:"textarea", n:"21b", label:"If you chose a mix, what should the blend include?", required:false, showIf:{key:"visual_direction", value:"A mix"}},
+      {key:"colors_feel", type:"multi", n:"22a", label:"Which colors feel like Suncoast?", hint:"Choose all that apply.", swatches:true, options:[
+        {value:"Cobalt", hex:"#2660B8"},{value:"Marigold", hex:"#F2B01E"},{value:"Sand", hex:"#DCC7A0"},
+        {value:"Sky", hex:"#7BA7D9"},{value:"Cream", hex:"#F4EBD8"},{value:"White", hex:"#FFFFFF"},
+        {value:"Teal", hex:"#2F7F78"},{value:"Forest", hex:"#2F5D45"}
+      ]},
+      {key:"colors_off_table", type:"multi", n:"22b", label:"Which colors should stay off the table?", hint:"Choose all that apply. You can also name another color.", swatches:true, other:true, options:[
+        {value:"Crimson", hex:"#B32334"},{value:"Navy", hex:"#1B2C52"},{value:"Tangerine", hex:"#E3701C"},
+        {value:"Black", hex:"#1A1A1A"},{value:"Hot pink", hex:"#E45B8A"},{value:"Purple", hex:"#6B4C9A"}
+      ]},
+      {key:"imagery_style", type:"single", n:"23", label:"What imagery should the brand use?", options:[
+        "Real people and real Pinellas rooms","Illustrated / graphic","A mix"
+      ]}
+    ]
+  },
+  {
+    id:"family", section:5, title:"Brand family",
+    intro:"Zero Suicide of Pinellas and Art Heals sit near Suncoast. How close should they feel?",
+    questions:[
+      {key:"zero_suicide_relation", type:"single", n:"24", label:"How should Zero Suicide of Pinellas relate to Suncoast?", options:[
+        "Same family, own name","Closely related but more distinct","Mostly independent"
+      ]},
+      {key:"art_heals_feel", type:"single", n:"25", label:"How should Art Heals feel?", options:[
+        "Wears the elevated Suncoast brand",
+        "Own festive look, clearly hosted by Suncoast",
+        "Not sure yet"
+      ]},
+      {key:"brand_family_ties", type:"multi", n:"26", label:"What makes them feel like family?", hint:"Choose all that apply.", pills:true, other:true, options:[
+        "A shared Pinellas mission","Suncoast as the host and convener",
+        "Shared cobalt, marigold, and sand","The butterfly or the sun",
+        "Distinct names for distinct work","A warm, plain-spoken voice","Other"
+      ]}
+    ]
+  },
+  {
+    id:"website", section:6, title:"Website and community priorities",
+    intro:"A first-time visitor should find the right door quickly.",
+    questions:[
+      {key:"top3_audiences", type:"rank", n:"27", label:"Who must find the right door fastest?", hint:"Rank your top 3.", options:[
+        "A person in crisis tonight",
+        "A parent or family looking for help",
+        "Someone seeking therapy or recovery support",
+        "A survivor of sexual assault",
+        "A Spanish-speaking neighbor",
+        "A school, doctor, or agency making a referral",
+        "A partner agency",
+        "A donor, sponsor, or grant-maker",
+        "A community member looking for prevention or education"
+      ]},
+      {key:"five_sec_takeaway", type:"multi", n:"28", label:"What should a first-time visitor understand in five seconds?", hint:"Pick up to 2.", max:2, pills:true, options:[
+        "We accept everyone","Every age. Every challenge.","Help is here, and the door is open",
+        "Where good changes happen","Behavioral health for all of Pinellas",
+        "Serving this county since 1944","Crisis help is available now"
+      ]},
+      {key:"spanish_priority", type:"rating", n:"29", label:"Spanish-speaking neighbors can find priority pages in Spanish", hint:"1 is lower priority, 5 is essential."}
+    ]
+  },
+  {
+    id:"last", section:7, title:"Last word",
+    intro:"Say it the way you would to a neighbor.",
+    questions:[
+      {key:"think_first", type:"textarea", n:"30", label:"When someone in Pinellas thinks of Suncoast Center, I want them to think ______.", required:true},
+      {key:"never_lose", type:"textarea", n:"31", label:"One thing the elevated brand must never lose", required:true},
+      {key:"anything_else", type:"textarea", n:"32", label:"Anything else?", hint:"Optional.", required:false}
+    ]
+  }
+];
+
+const state = {
+  step: -1,
+  answers: {},
+  other: {},
+  sliderTouched: {},
+  lastPayload: null,
+  submitStatus: ""
+};
+
+const $ = (id) => document.getElementById(id);
+
+function show(id){
+  document.querySelectorAll(".screen").forEach((el) => el.classList.toggle("on", el.id === id));
+  $("progressWrap").hidden = id === "s-intro" || id === "s-thanks";
+  window.scrollTo({top:0, behavior:"smooth"});
+}
+
+function escapeHtml(value){
+  return String(value ?? "").replace(/[&<>"']/g, (ch) => ({
+    "&":"&amp;","<":"&lt;",">":"&gt;","\"":"&quot;","'":"&#39;"
+  }[ch]));
+}
+
+function optionValue(opt){ return typeof opt === "string" ? opt : opt.value; }
+function optionLabel(opt){ return typeof opt === "string" ? opt : (opt.title || opt.value); }
+
+function currentStep(){ return STEPS[state.step]; }
+
+function visibleQuestions(step){
+  return step.questions.filter((q) => {
+    if (!q.showIf) return true;
+    return state.answers[q.showIf.key] === q.showIf.value;
+  });
+}
+
+function isEmail(value){
+  return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(value);
+}
+
+function answerFilled(q){
+  const value = state.answers[q.key];
+  if (q.type === "textarea" || q.type === "text" || q.type === "email"){
+    if (!q.required) return true;
+    if (q.type === "email") return isEmail(String(value || "").trim());
+    return String(value || "").trim().length > 0;
+  }
+  if (q.type === "slider") return !!state.sliderTouched[q.key];
+  if (q.type === "rank") return Array.isArray(value) && value.length === 3;
+  if (q.type === "multi") return Array.isArray(value) && value.length > 0;
+  if (q.type === "rating" || q.type === "single") return value !== undefined && value !== "";
+  return true;
+}
+
+function stepValid(step){
+  return visibleQuestions(step).every(answerFilled);
+}
+
+function setProgress(){
+  const total = STEPS.length;
+  const idx = Math.max(state.step, 0);
+  const pct = state.step < 0 ? 0 : ((idx + 1) / (total + 1)) * 100;
+  $("progressBar").style.width = pct + "%";
+  const section = currentStep() ? currentStep().section : 1;
+  $("progressLabel").textContent = "Section " + section + " of 7 · Step " + (idx + 1) + " of " + total;
+  $("stepPills").innerHTML = SECTIONS.map((s) => {
+    const cls = s.id === section ? "on" : (s.id < section ? "done" : "");
+    return "<span class='" + cls + "'>" + s.id + " · " + escapeHtml(s.label) + "</span>";
+  }).join("");
+}
+
+function toggleMulti(q, value){
+  const current = Array.isArray(state.answers[q.key]) ? state.answers[q.key].slice() : [];
+  const at = current.indexOf(value);
+  if (at >= 0) current.splice(at, 1);
+  else {
+    if (q.max && current.length >= q.max) return;
+    current.push(value);
+  }
+  state.answers[q.key] = current;
+}
+
+function renderQuestion(q){
+  const n = "<div class='qnum'>Question " + escapeHtml(q.n) + "</div>";
+  const hint = q.hint ? "<p class='hint'>" + escapeHtml(q.hint) + "</p>" : "";
+  let body = "";
+
+  if (q.type === "text" || q.type === "email"){
+    body = "<div class='fields'><div class='field wide'><label for='f-" + q.key + "'>" + escapeHtml(q.label) +
+      (q.required ? " <span class='req'>*</span>" : "") + "</label>" +
+      "<input id='f-" + q.key + "' type='" + q.type + "' autocomplete='" + (q.autocomplete || "off") +
+      "' value='" + escapeHtml(state.answers[q.key] || "") + "'></div></div>" +
+      "<p class='error' id='err-" + q.key + "'>Please enter a valid " + (q.type === "email" ? "email" : "name") + ".</p>";
+  } else if (q.type === "textarea"){
+    body = "<div class='fields'><div class='field wide'><label for='f-" + q.key + "'>" + escapeHtml(q.label) +
+      (q.required ? " <span class='req'>*</span>" : "") + "</label>" +
+      "<textarea id='f-" + q.key + "'>" + escapeHtml(state.answers[q.key] || "") + "</textarea></div></div>";
+  } else if (q.type === "single"){
+    const opts = q.options.map((opt) => {
+      const value = optionValue(opt);
+      const pressed = state.answers[q.key] === value;
+      const title = typeof opt === "string" ? escapeHtml(opt) : ("<strong>" + escapeHtml(opt.title) + "</strong>" + (opt.sub ? "<span class='sub'>" + escapeHtml(opt.sub) + "</span>" : ""));
+      return "<button type='button' class='opt' data-q='" + q.key + "' data-value='" + escapeHtml(value) + "' aria-pressed='" + pressed + "'>" +
+        title + "<span class='tick'><i>✓</i></span></button>";
+    }).join("");
+    body = "<div class='opts" + (q.cards ? "" : " two") + "'>" + opts + "</div>";
+    if (q.other && state.answers[q.key] === "Other"){
+      body += "<div class='field wide other-wrap'><label for='other-" + q.key + "'>If you chose Other, tell us more</label>" +
+        "<input class='other-input' id='other-" + q.key + "' value='" + escapeHtml(state.other[q.key] || "") + "'></div>";
+    }
+  } else if (q.type === "multi"){
+    if (q.swatches){
+      body = "<div class='swatches'>" + q.options.map((opt) => {
+        const value = optionValue(opt);
+        const pressed = (state.answers[q.key] || []).includes(value);
+        return "<button type='button' class='swatch' data-q='" + q.key + "' data-multi='1' data-value='" + escapeHtml(value) + "' aria-pressed='" + pressed + "'>" +
+          "<span class='fill' style='background:" + opt.hex + ";border-bottom:1px solid rgba(26,39,68,.08)'></span>" +
+          "<span class='lab'>" + escapeHtml(value) + "</span></button>";
+      }).join("") + "</div>";
+    } else if (q.pills){
+      body = "<div class='pills'>" + q.options.map((opt) => {
+        const value = optionValue(opt);
+        const pressed = (state.answers[q.key] || []).includes(value);
+        return "<button type='button' class='pill' data-q='" + q.key + "' data-multi='1' data-value='" + escapeHtml(value) + "' aria-pressed='" + pressed + "'>" + escapeHtml(value) + "</button>";
+      }).join("") + "</div>";
+    } else {
+      body = "<div class='opts two'>" + q.options.map((opt) => {
+        const value = optionValue(opt);
+        const pressed = (state.answers[q.key] || []).includes(value);
+        return "<button type='button' class='opt' data-q='" + q.key + "' data-multi='1' data-value='" + escapeHtml(value) + "' aria-pressed='" + pressed + "'>" +
+          escapeHtml(value) + "<span class='tick'><i>✓</i></span></button>";
+      }).join("") + "</div>";
+    }
+    const count = (state.answers[q.key] || []).length;
+    body += "<p class='cap'>" + (q.max ? (count + " of " + q.max + " selected") : (count + " selected")) + "</p>";
+    if (q.other && ((state.answers[q.key] || []).includes("Other") || q.key === "colors_off_table")){
+      const otherLabel = q.key === "colors_off_table" ? "Any other color that should stay off?" : "If you chose Other, tell us more";
+      body += "<div class='field wide other-wrap'><label for='other-" + q.key + "'>" + otherLabel + "</label>" +
+        "<input class='other-input' id='other-" + q.key + "' value='" + escapeHtml(state.other[q.key] || "") + "'></div>";
+    }
+  } else if (q.type === "rating"){
+    const current = Number(state.answers[q.key] || 0);
+    body = "<div class='scale'>" + [1,2,3,4,5].map((n) =>
+      "<button type='button' data-q='" + q.key + "' data-rating='" + n + "' aria-pressed='" + (current === n) + "'>" + n + "</button>"
+    ).join("") + "</div><div class='scale-ends'><span>1 · lower</span><span>5 · essential</span></div>";
+  } else if (q.type === "slider"){
+    const current = Number(state.answers[q.key] || 3);
+    const touched = !!state.sliderTouched[q.key];
+    body = "<div class='slider-block'><div class='slider-labels'><span>" + escapeHtml(q.left) + "</span><span>" + escapeHtml(q.right) + "</span></div>" +
+      "<input class='dial' type='range' min='1' max='5' step='1' value='" + current + "' data-q='" + q.key + "' aria-label='" + escapeHtml(q.label) + "'>" +
+      "<div class='dial-read'>" + (touched ? ("Selected: " + current + " of 5") : "Move the slider to choose a point from 1 to 5") + "</div></div>";
+  } else if (q.type === "rank"){
+    const ranked = state.answers[q.key] || [];
+    body = "<div class='rank-slots'>" + [0,1,2].map((i) => {
+      const item = ranked[i];
+      return "<div class='slot" + (item ? " filled" : "") + "'><b>" + (i + 1) + "</b><span>" +
+        (item ? escapeHtml(item) : "Choose a group") + "</span>" +
+        (item ? "<button type='button' data-unrank='" + i + "'>Remove</button>" : "") + "</div>";
+    }).join("") + "</div><div class='opts'>" + q.options.map((opt) => {
+      const pressed = ranked.includes(opt);
+      const disabled = !pressed && ranked.length >= 3;
+      return "<button type='button' class='opt' data-rank='" + escapeHtml(opt) + "' aria-pressed='" + pressed + "'" +
+        (disabled ? " disabled" : "") + ">" + escapeHtml(opt) + "<span class='tick'><i>✓</i></span></button>";
+    }).join("") + "</div>";
+  }
+
+  return "<article class='card' data-card='" + q.key + "'>" + n + "<h3>" + escapeHtml(q.label) + "</h3>" + hint + body + "</article>";
+}
+
+function renderStep(){
+  const step = currentStep();
+  setProgress();
+  const html = "<div class='eyebrow'>Section " + step.section + " · " + escapeHtml(SECTIONS[step.section - 1].label) + "</div>" +
+    "<h2 class='q'>" + escapeHtml(step.title) + "</h2>" +
+    "<p class='hint'>" + escapeHtml(step.intro) + "</p>" +
+    visibleQuestions(step).map(renderQuestion).join("") +
+    "<div class='nav'><button class='btn' id='backBtn' type='button'>Back</button>" +
+    "<button class='btn primary' id='nextBtn' type='button'" + (stepValid(step) ? "" : " disabled") + ">" +
+    (state.step === STEPS.length - 1 ? "Review answers" : "Next") + "</button></div>" +
+    "<p class='keys'>Keyboard: Enter or → next, ← back. Number keys choose a 1–5 rating when a rating is on screen.</p>";
+  $("s-quiz").innerHTML = html;
+  bindStep();
+  show("s-quiz");
+}
+
+function bindStep(){
+  const step = currentStep();
+  $("backBtn").onclick = goBack;
+  $("nextBtn").onclick = goNext;
+
+  step.questions.forEach((q) => {
+    const input = $("f-" + q.key);
+    if (input){
+      input.addEventListener("input", () => {
+        state.answers[q.key] = input.value;
+        updateNext();
+      });
+    }
+    const other = $("other-" + q.key);
+    if (other){
+      other.addEventListener("input", () => { state.other[q.key] = other.value; });
+    }
+  });
+
+  $("s-quiz").querySelectorAll("[data-q][data-value]").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      const key = btn.getAttribute("data-q");
+      const q = step.questions.find((item) => item.key === key);
+      const value = btn.getAttribute("data-value");
+      if (btn.getAttribute("data-multi")) toggleMulti(q, value);
+      else state.answers[key] = value;
+      renderStep();
+    });
+  });
+
+  $("s-quiz").querySelectorAll("[data-rating]").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      state.answers[btn.getAttribute("data-q")] = Number(btn.getAttribute("data-rating"));
+      renderStep();
+    });
+  });
+
+  $("s-quiz").querySelectorAll("input.dial").forEach((input) => {
+    const mark = () => {
+      state.answers[input.getAttribute("data-q")] = Number(input.value);
+      state.sliderTouched[input.getAttribute("data-q")] = true;
+      const read = input.parentElement.querySelector(".dial-read");
+      if (read) read.textContent = "Selected: " + input.value + " of 5";
+      updateNext();
+    };
+    input.addEventListener("input", mark);
+    input.addEventListener("change", mark);
+  });
+
+  $("s-quiz").querySelectorAll("[data-rank]").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      const value = btn.getAttribute("data-rank");
+      const ranked = Array.isArray(state.answers.top3_audiences) ? state.answers.top3_audiences.slice() : [];
+      const at = ranked.indexOf(value);
+      if (at >= 0) ranked.splice(at, 1);
+      else if (ranked.length < 3) ranked.push(value);
+      state.answers.top3_audiences = ranked;
+      renderStep();
+    });
+  });
+  $("s-quiz").querySelectorAll("[data-unrank]").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      const ranked = (state.answers.top3_audiences || []).slice();
+      ranked.splice(Number(btn.getAttribute("data-unrank")), 1);
+      state.answers.top3_audiences = ranked;
+      renderStep();
+    });
+  });
+}
+
+function updateNext(){
+  const btn = $("nextBtn");
+  if (btn) btn.disabled = !stepValid(currentStep());
+}
+
+function goNext(){
+  const step = currentStep();
+  if (!stepValid(step)){
+    if (step.questions.some((q) => q.key === "email") && !isEmail(String(state.answers.email || "").trim())){
+      const err = $("err-email");
+      if (err) err.classList.add("on");
+    }
+    return;
+  }
+  if (state.step < STEPS.length - 1){
+    state.step += 1;
+    renderStep();
+  } else {
+    renderReview();
+  }
+}
+
+function goBack(){
+  if (state.step <= 0){
+    state.step = -1;
+    show("s-intro");
+    $("progressWrap").hidden = true;
+    return;
+  }
+  state.step -= 1;
+  renderStep();
+}
+
+function formatAnswer(key){
+  const value = state.answers[key];
+  if (Array.isArray(value)){
+    if (key === "top3_audiences") return value.map((item, i) => (i + 1) + ". " + item).join("; ");
+    let text = value.join("; ");
+    if (state.other[key]) text += (text ? "; " : "") + "Other: " + state.other[key];
+    return text;
+  }
+  if (value === undefined || value === null || value === "") return "—";
+  let text = String(value);
+  if (state.other[key] && /Other/.test(text)) text += ": " + state.other[key];
+  return text;
+}
+
+function payload(){
+  const data = {};
+  FIELD_KEYS.forEach((key) => { data[key] = ""; });
+  data.submitted_at = new Date().toISOString();
+  data.name = String(state.answers.name || "").trim();
+  data.email = String(state.answers.email || "").trim();
+  FIELD_KEYS.forEach((key) => {
+    if (key === "submitted_at" || key === "name" || key === "email") return;
+    if (key === "visual_direction_mix_note" && state.answers.visual_direction !== "A mix"){
+      data[key] = "";
+      return;
+    }
+    const formatted = formatAnswer(key);
+    data[key] = formatted === "—" ? "" : formatted;
+  });
+  return data;
+}
+
+function summaryText(data){
+  return FIELD_KEYS.map((key) => key + ": " + (data[key] === "" ? "—" : data[key])).join("\n");
+}
+
+function renderReview(){
+  setProgress();
+  $("progressBar").style.width = "92%";
+  $("progressLabel").textContent = "Review · ready to submit";
+  const data = payload();
+  const groups = STEPS.map((step) => {
+    const rows = visibleQuestions(step).map((q) =>
+      "<div class='row'><div class='k'>" + escapeHtml(q.label) + "</div><div class='v'>" + escapeHtml(formatAnswer(q.key)) + "</div></div>"
+    ).join("");
+    return "<div class='card'><h3>" + escapeHtml(step.title) + "</h3>" + rows +
+      "<p style='margin-top:12px'><button class='btn' type='button' data-edit='" + STEPS.indexOf(step) + "'>Edit this section</button></p></div>";
+  }).join("");
+  $("reviewBody").innerHTML = groups;
+  $("reviewBody").querySelectorAll("[data-edit]").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      state.step = Number(btn.getAttribute("data-edit"));
+      renderStep();
+    });
+  });
+  const note = $("endpointNote");
+  if (!APPS_SCRIPT_URL){
+    note.hidden = false;
+    note.textContent = "The live Google Sheets connection is not configured yet. You can still submit to test the flow, then copy or download your answers. Nothing will be sent until the Apps Script URL is added.";
+  } else {
+    note.hidden = true;
+  }
+  $("submitError").classList.remove("on");
+  $("submitError").textContent = "";
+  show("s-review");
+}
+
+function renderThanks(data, status){
+  $("progressWrap").hidden = true;
+  const note = $("thanksNote");
+  if (status === "not-configured"){
+    note.textContent = "The live Google Sheets connection is not configured yet. Your answers were not sent. Copy or download them below so nothing is lost.";
+    $("thanksStatus").textContent = "Saved on this device for now.";
+  } else if (status === "sent" || status === "sent-opaque"){
+    note.textContent = "Your answers are with the Skyway Media team. We will use them as we elevate the Suncoast brand with the people who know this work best.";
+    $("thanksStatus").textContent = "Submission received.";
+  } else {
+    note.textContent = "We could not confirm the online submission. Please copy or download your answers so they are not lost.";
+    $("thanksStatus").textContent = "Please keep a copy of your answers.";
+  }
+  const labels = {};
+  STEPS.forEach((step) => step.questions.forEach((q) => { labels[q.key] = q.label; }));
+  labels.name = "Name";
+  labels.email = "Email";
+  $("thanksRecap").innerHTML = "<div class='card'><h3>Your answers</h3>" +
+    FIELD_KEYS.filter((k) => k !== "submitted_at").map((key) =>
+      "<div class='row'><div class='k'>" + escapeHtml(labels[key] || key) + "</div><div class='v'>" + escapeHtml(data[key] || "—") + "</div></div>"
+    ).join("") + "</div>";
+  show("s-thanks");
+}
+
+async function deliver(data){
+  try { localStorage.setItem("suncoast_assessment_last", JSON.stringify(data)); } catch (e) {}
+  if (!APPS_SCRIPT_URL) return "not-configured";
+  const body = JSON.stringify(data);
+  try {
+    // One POST only. A CORS retry would risk a second Sheet row.
+    // text/plain keeps Apps Script doPost readable and avoids a preflight.
+    await fetch(APPS_SCRIPT_URL, {
+      method: "POST",
+      mode: "no-cors",
+      headers: {"Content-Type": "text/plain;charset=utf-8"},
+      body
+    });
+    return "sent-opaque";
+  } catch (err) {
+    return "failed";
+  }
+}
+
+async function submitAssessment(){
+  const btn = $("submitBtn");
+  btn.disabled = true;
+  btn.textContent = "Sending…";
+  const data = payload();
+  state.lastPayload = data;
+  const status = await deliver(data);
+  state.submitStatus = status;
+  btn.disabled = false;
+  btn.textContent = "Submit assessment";
+  if (status === "failed"){
+    $("submitError").textContent = "The submission did not go through. You can try again, or copy your answers from the thank-you screen after a retry.";
+    $("submitError").classList.add("on");
+    renderThanks(data, status);
+    return;
+  }
+  renderThanks(data, status);
+}
+
+function downloadAnswers(){
+  const data = state.lastPayload || payload();
+  const blob = new Blob([summaryText(data) + "\n\n" + JSON.stringify(data, null, 2)], {type:"text/plain"});
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement("a");
+  a.href = url;
+  a.download = "suncoast-stakeholder-assessment.txt";
+  a.click();
+  URL.revokeObjectURL(url);
+}
+
+async function copyAnswers(){
+  const data = state.lastPayload || payload();
+  const text = summaryText(data);
+  try {
+    await navigator.clipboard.writeText(text);
+    $("thanksStatus").textContent = "Answers copied.";
+  } catch (e) {
+    $("thanksStatus").textContent = "Copy was blocked. Use Download instead.";
+  }
+}
+
+$("startBtn").addEventListener("click", () => {
+  state.step = 0;
+  renderStep();
+});
+$("reviewBack").addEventListener("click", () => {
+  state.step = STEPS.length - 1;
+  renderStep();
+});
+$("submitBtn").addEventListener("click", submitAssessment);
+$("copyBtn").addEventListener("click", copyAnswers);
+$("downloadBtn").addEventListener("click", downloadAnswers);
+
+document.addEventListener("keydown", (e) => {
+  const tag = (e.target && e.target.tagName) || "";
+  const typing = tag === "INPUT" || tag === "TEXTAREA";
+  if ($("s-quiz").classList.contains("on")){
+    if ((e.key === "Enter" || e.key === "ArrowRight") && !typing){
+      e.preventDefault();
+      if (!$("nextBtn").disabled) goNext();
+    }
+    if ((e.key === "ArrowLeft" || e.key === "Escape") && !typing){
+      e.preventDefault();
+      goBack();
+    }
+    if (!typing && /^[1-5]$/.test(e.key)){
+      const rating = $("s-quiz").querySelector("[data-rating='" + e.key + "']");
+      if (rating) rating.click();
+    }
+  }
+  if ($("s-intro").classList.contains("on") && (e.key === "Enter" || e.key === "ArrowRight")){
+    $("startBtn").click();
+  }
+});
+</script>
+</body>
+</html>
