@@ -57,7 +57,6 @@
   .wrap{width:min(980px,92vw);margin:0 auto}
   .topbar{display:flex;justify-content:space-between;align-items:center;gap:16px;padding:22px 0 0}
   .brand{display:flex;align-items:center;gap:12px}
-  .mark{width:42px;height:42px;flex:none}
   .brand .who{font-family:var(--serif);font-size:18px;line-height:1.2}
   .brand .who small{display:block;font-family:var(--sans);font-size:12px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--cobalt-deep);margin-top:3px}
   .heritage{font-size:12px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--ink3);text-align:right}
@@ -181,7 +180,7 @@
 
   .swatches{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:14px}
   .swatch{border:1px solid var(--rule);border-radius:14px;overflow:hidden;background:#fff;text-align:left;padding:0}
-  .swatch .fill{display:block;height:64px}
+  .swatch .fill{display:block;height:64px;border-bottom:1px solid rgba(26,39,68,.10)}
   .swatch .lab{display:block;padding:10px 12px;font-size:14px;font-weight:700}
   .swatch[aria-pressed="true"]{box-shadow:inset 0 0 0 2px var(--cobalt);border-color:var(--cobalt)}
 
@@ -190,9 +189,29 @@
     border:1px solid var(--rule);background:#fff;color:var(--ink2);
     padding:14px 22px;font-size:13px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;border-radius:12px
   }
-  .btn:hover:not(:disabled){color:var(--ink);border-color:rgba(26,39,68,.4)}
-  .btn.primary{background:var(--cobalt);border-color:var(--cobalt);color:#fff}
-  .btn.primary:hover:not(:disabled){background:var(--cobalt-deep)}
+  .btn:hover:not(:disabled):not(.primary){color:var(--ink);border-color:rgba(26,39,68,.4)}
+  .btn.primary,
+  .btn.primary:hover:not(:disabled),
+  .btn.primary:focus,
+  .btn.primary:focus-visible,
+  .btn.primary:active{
+    background:var(--cobalt);border-color:var(--cobalt);color:#FFFFFF
+  }
+  .btn.primary:hover:not(:disabled),
+  .btn.primary:focus-visible{
+    background:var(--cobalt-deep);border-color:var(--cobalt-deep);color:#FFFFFF
+  }
+  .pill[aria-pressed="true"],
+  .pill[aria-pressed="true"]:hover,
+  .pill[aria-pressed="true"]:focus-visible,
+  .scale button[aria-pressed="true"],
+  .scale button[aria-pressed="true"]:hover,
+  .scale button[aria-pressed="true"]:focus-visible,
+  .slider-picks button[aria-pressed="true"],
+  .slider-picks button[aria-pressed="true"]:hover,
+  .slider-picks button[aria-pressed="true"]:focus-visible{
+    color:#FFFFFF
+  }
   .btn:disabled{opacity:.38;cursor:not-allowed}
   .btn.big{padding:16px 28px;font-size:14px}
   .keys{margin-top:12px;font-size:13px;color:var(--ink3)}
@@ -216,7 +235,8 @@
     .review .row{grid-template-columns:1fr}
   }
   @media(max-width:560px){
-    .opts.two,.opts.three,.fields,.swatches,.scale{grid-template-columns:1fr}
+    .opts.two,.opts.three,.fields,.scale{grid-template-columns:1fr}
+    .swatches{grid-template-columns:1fr 1fr}
     .topbar{align-items:flex-start}
     .nav{flex-direction:column-reverse;align-items:stretch}
     .btn{width:100%}
@@ -232,12 +252,6 @@
 
 <header class="wrap topbar">
   <div class="brand">
-    <svg class="mark" viewBox="0 0 64 64" aria-hidden="true">
-      <rect width="64" height="64" rx="14" fill="#2660B8"/>
-      <circle cx="46" cy="16" r="7" fill="#F2B01E"/>
-      <path d="M32 34c-6-12-18-16-22-10-3 5 2 12 10 14 4 1 8 0 12-4 4 4 8 5 12 4 8-2 13-9 10-14-4-6-16-2-22 10Z" fill="#F7F1E4"/>
-      <path d="M32 34c-2 8-2 14 0 20 2-6 2-12 0-20Z" fill="#DCC7A0"/>
-    </svg>
     <div class="who">Suncoast Center <small>Stakeholder Brand Assessment · Skyway Media</small></div>
   </div>
   <div class="heritage">Serving Pinellas County since 1944</div>
@@ -304,6 +318,25 @@
 
 <script>
 const APPS_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbxiJ8WZoAkhZ1FaN3sinVjlZeO8FjrFIL7itQ6MIiXMTYtydTATRhWgn_ezj0lCEkqQ/exec";
+
+const COLOR_SPECTRUM = [
+  {value:"Navy", hex:"#1B2E59"},
+  {value:"Cobalt", hex:"#2660B8"},
+  {value:"Sky Blue", hex:"#7AA9DC"},
+  {value:"Teal", hex:"#237A75"},
+  {value:"Forest Green", hex:"#2F5941"},
+  {value:"Sage", hex:"#8BA88E"},
+  {value:"Marigold", hex:"#F2B01E"},
+  {value:"Soft Yellow", hex:"#F6D878"},
+  {value:"Tangerine", hex:"#E06D22"},
+  {value:"Coral", hex:"#E3776B"},
+  {value:"Crimson", hex:"#A92332"},
+  {value:"Rose / Pink", hex:"#DF5E88"},
+  {value:"Plum / Purple", hex:"#6C4591"},
+  {value:"Sand", hex:"#D6C098"},
+  {value:"Warm Cream", hex:"#F4EBDA"},
+  {value:"Charcoal / Black", hex:"#222428"}
+];
 
 const SECTIONS = [
   {id:1, label:"Who's answering"},
@@ -428,15 +461,8 @@ const STEPS = [
         {value:"A mix", title:"A mix", sub:"Tell us which parts of each direction should travel together."}
       ]},
       {key:"visual_direction_mix_note", type:"textarea", n:"21b", label:"If you chose a mix, what should the blend include?", required:false, showIf:{key:"visual_direction", value:"A mix"}},
-      {key:"colors_feel", type:"multi", n:"22a", label:"Which colors feel like Suncoast?", hint:"Choose all that apply.", swatches:true, options:[
-        {value:"Cobalt", hex:"#2660B8"},{value:"Marigold", hex:"#F2B01E"},{value:"Sand", hex:"#DCC7A0"},
-        {value:"Sky", hex:"#7BA7D9"},{value:"Cream", hex:"#F4EBD8"},{value:"White", hex:"#FFFFFF"},
-        {value:"Teal", hex:"#2F7F78"},{value:"Forest", hex:"#2F5D45"}
-      ]},
-      {key:"colors_off_table", type:"multi", n:"22b", label:"Which colors should stay off the table?", hint:"Choose all that apply. You can also name another color.", swatches:true, other:true, options:[
-        {value:"Crimson", hex:"#B32334"},{value:"Navy", hex:"#1B2C52"},{value:"Tangerine", hex:"#E3701C"},
-        {value:"Black", hex:"#1A1A1A"},{value:"Hot pink", hex:"#E45B8A"},{value:"Purple", hex:"#6B4C9A"}
-      ]},
+      {key:"colors_feel", type:"multi", n:"22a", label:"Which colors feel like Suncoast?", hint:"Choose all that apply from the full spectrum. A color picked here is cleared from the off-table list.", swatches:true, writeIn:true, options:COLOR_SPECTRUM},
+      {key:"colors_off_table", type:"multi", n:"22b", label:"Which colors should stay off the table?", hint:"Choose all that apply from the same spectrum. A color picked here is cleared from the Suncoast list.", swatches:true, writeIn:true, options:COLOR_SPECTRUM},
       {key:"imagery_style", type:"single", n:"23", label:"What imagery should the brand use?", options:[
         "Real people and real Pinellas rooms","Illustrated / graphic","A mix"
       ]}
@@ -544,7 +570,10 @@ function answerFilled(q){
   }
   if (q.type === "slider") return !!state.sliderTouched[q.key];
   if (q.type === "rank") return Array.isArray(value) && value.length === 3;
-  if (q.type === "multi") return Array.isArray(value) && value.length > 0;
+  if (q.type === "multi"){
+    if (Array.isArray(value) && value.length > 0) return true;
+    return !!(q.writeIn && String(state.other[q.key] || "").trim());
+  }
   if (q.type === "rating" || q.type === "single") return value !== undefined && value !== "";
   return true;
 }
@@ -575,6 +604,15 @@ function toggleMulti(q, value){
     current.push(value);
   }
   state.answers[q.key] = current;
+  if (at < 0 && (q.key === "colors_feel" || q.key === "colors_off_table")){
+    const otherKey = q.key === "colors_feel" ? "colors_off_table" : "colors_feel";
+    const other = Array.isArray(state.answers[otherKey]) ? state.answers[otherKey].slice() : [];
+    const otherAt = other.indexOf(value);
+    if (otherAt >= 0){
+      other.splice(otherAt, 1);
+      state.answers[otherKey] = other;
+    }
+  }
 }
 
 function renderQuestion(q){
@@ -628,9 +666,11 @@ function renderQuestion(q){
     }
     const count = (state.answers[q.key] || []).length;
     body += "<p class='cap'>" + (q.max ? (count + " of " + q.max + " selected") : (count + " selected")) + "</p>";
-    if (q.other && ((state.answers[q.key] || []).includes("Other") || q.key === "colors_off_table")){
-      const otherLabel = q.key === "colors_off_table" ? "Any other color that should stay off?" : "If you chose Other, tell us more";
-      body += "<div class='field wide other-wrap'><label for='other-" + q.key + "'>" + otherLabel + "</label>" +
+    if (q.writeIn){
+      body += "<div class='field wide other-wrap'><label for='other-" + q.key + "'>Any other color</label>" +
+        "<input class='other-input' id='other-" + q.key + "' value='" + escapeHtml(state.other[q.key] || "") + "'></div>";
+    } else if (q.other && (state.answers[q.key] || []).includes("Other")){
+      body += "<div class='field wide other-wrap'><label for='other-" + q.key + "'>If you chose Other, tell us more</label>" +
         "<input class='other-input' id='other-" + q.key + "' value='" + escapeHtml(state.other[q.key] || "") + "'></div>";
     }
   } else if (q.type === "rating"){
@@ -700,7 +740,10 @@ function bindStep(){
     }
     const other = $("other-" + q.key);
     if (other){
-      other.addEventListener("input", () => { state.other[q.key] = other.value; });
+      other.addEventListener("input", () => {
+        state.other[q.key] = other.value;
+        updateNext();
+      });
     }
   });
 
@@ -805,11 +848,11 @@ function goBack(){
 
 function formatAnswer(key){
   const value = state.answers[key];
-  if (Array.isArray(value)){
-    if (key === "top3_audiences") return value.map((item, i) => (i + 1) + ". " + item).join("; ");
-    let text = value.join("; ");
+  if (Array.isArray(value) || ((key === "colors_feel" || key === "colors_off_table") && state.other[key])){
+    if (key === "top3_audiences") return (value || []).map((item, i) => (i + 1) + ". " + item).join("; ");
+    let text = (value || []).join("; ");
     if (state.other[key]) text += (text ? "; " : "") + "Other: " + state.other[key];
-    return text;
+    return text || "—";
   }
   if (value === undefined || value === null || value === "") return "—";
   let text = String(value);
