@@ -145,6 +145,12 @@
   .scale button[aria-pressed="true"]{background:var(--cobalt);border-color:var(--cobalt);color:#fff}
   .scale button:focus-visible{outline:2px solid var(--marigold);outline-offset:2px}
   .scale-ends{display:flex;justify-content:space-between;gap:12px;margin-top:8px;font-size:13px;font-weight:700;color:var(--ink3)}
+  .slider-picks{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;margin-top:10px}
+  .slider-picks button{
+    min-height:44px;border:1px solid var(--rule);background:#fff;border-radius:12px;font-weight:700;font-size:16px;color:var(--ink)
+  }
+  .slider-picks button[aria-pressed="true"]{background:var(--cobalt);border-color:var(--cobalt);color:#fff}
+  .slider-picks button:focus-visible{outline:2px solid var(--marigold);outline-offset:2px}
 
   .slider-block{margin-top:8px}
   .slider-labels{display:flex;justify-content:space-between;gap:16px;font-weight:700;font-size:15px}
@@ -500,10 +506,11 @@ const state = {
 
 const $ = (id) => document.getElementById(id);
 
-function show(id){
+function show(id, options){
+  const scrollToTop = !options || options.scrollToTop !== false;
   document.querySelectorAll(".screen").forEach((el) => el.classList.toggle("on", el.id === id));
   $("progressWrap").hidden = id === "s-intro" || id === "s-thanks";
-  window.scrollTo({top:0, behavior:"smooth"});
+  if (scrollToTop) window.scrollTo({top:0, behavior:"smooth"});
 }
 
 function escapeHtml(value){
@@ -576,15 +583,13 @@ function renderQuestion(q){
   let body = "";
 
   if (q.type === "text" || q.type === "email"){
-    body = "<div class='fields'><div class='field wide'><label for='f-" + q.key + "'>" + escapeHtml(q.label) +
-      (q.required ? " <span class='req'>*</span>" : "") + "</label>" +
+    body = "<div class='fields'><div class='field wide'>" +
       "<input id='f-" + q.key + "' type='" + q.type + "' autocomplete='" + (q.autocomplete || "off") +
-      "' value='" + escapeHtml(state.answers[q.key] || "") + "'></div></div>" +
+      "' aria-label='" + escapeHtml(q.label) + "' value='" + escapeHtml(state.answers[q.key] || "") + "'></div></div>" +
       "<p class='error' id='err-" + q.key + "'>Please enter a valid " + (q.type === "email" ? "email" : "name") + ".</p>";
   } else if (q.type === "textarea"){
-    body = "<div class='fields'><div class='field wide'><label for='f-" + q.key + "'>" + escapeHtml(q.label) +
-      (q.required ? " <span class='req'>*</span>" : "") + "</label>" +
-      "<textarea id='f-" + q.key + "'>" + escapeHtml(state.answers[q.key] || "") + "</textarea></div></div>";
+    body = "<div class='fields'><div class='field wide'>" +
+      "<textarea id='f-" + q.key + "' aria-label='" + escapeHtml(q.label) + "'>" + escapeHtml(state.answers[q.key] || "") + "</textarea></div></div>";
   } else if (q.type === "single"){
     const opts = q.options.map((opt) => {
       const value = optionValue(opt);
@@ -638,7 +643,10 @@ function renderQuestion(q){
     const touched = !!state.sliderTouched[q.key];
     body = "<div class='slider-block'><div class='slider-labels'><span>" + escapeHtml(q.left) + "</span><span>" + escapeHtml(q.right) + "</span></div>" +
       "<input class='dial' type='range' min='1' max='5' step='1' value='" + current + "' data-q='" + q.key + "' aria-label='" + escapeHtml(q.label) + "'>" +
-      "<div class='dial-read'>" + (touched ? ("Selected: " + current + " of 5") : "Move the slider to choose a point from 1 to 5") + "</div></div>";
+      "<div class='slider-picks'>" + [1,2,3,4,5].map((n) =>
+        "<button type='button' data-q='" + q.key + "' data-slider-pick='" + n + "' aria-pressed='" + (touched && current === n) + "'>" + n + "</button>"
+      ).join("") + "</div>" +
+      "<div class='dial-read'>" + (touched ? ("Selected: " + current + " of 5") : "Move the slider or tap 1–5 to choose") + "</div></div>";
   } else if (q.type === "rank"){
     const ranked = state.answers[q.key] || [];
     body = "<div class='rank-slots'>" + [0,1,2].map((i) => {
@@ -654,10 +662,13 @@ function renderQuestion(q){
     }).join("") + "</div>";
   }
 
-  return "<article class='card' data-card='" + q.key + "'>" + n + "<h3>" + escapeHtml(q.label) + "</h3>" + hint + body + "</article>";
+  const requiredMark = q.required ? " <span class='req'>*</span>" : "";
+  return "<article class='card' data-card='" + q.key + "'>" + n + "<h3>" + escapeHtml(q.label) + requiredMark + "</h3>" + hint + body + "</article>";
 }
 
-function renderStep(){
+function renderStep(options){
+  const preserveScroll = !!(options && options.preserveScroll);
+  const y = window.scrollY || window.pageYOffset || 0;
   const step = currentStep();
   setProgress();
   const html = "<div class='eyebrow'>Section " + step.section + " · " + escapeHtml(SECTIONS[step.section - 1].label) + "</div>" +
@@ -670,7 +681,8 @@ function renderStep(){
     "<p class='keys'>Keyboard: Enter or → next, ← back. Number keys choose a 1–5 rating when a rating is on screen.</p>";
   $("s-quiz").innerHTML = html;
   bindStep();
-  show("s-quiz");
+  show("s-quiz", { scrollToTop: !preserveScroll });
+  if (preserveScroll) window.scrollTo({ top: y, left: 0, behavior: "auto" });
 }
 
 function bindStep(){
@@ -699,14 +711,24 @@ function bindStep(){
       const value = btn.getAttribute("data-value");
       if (btn.getAttribute("data-multi")) toggleMulti(q, value);
       else state.answers[key] = value;
-      renderStep();
+      renderStep({ preserveScroll: true });
     });
   });
 
   $("s-quiz").querySelectorAll("[data-rating]").forEach((btn) => {
     btn.addEventListener("click", () => {
       state.answers[btn.getAttribute("data-q")] = Number(btn.getAttribute("data-rating"));
-      renderStep();
+      renderStep({ preserveScroll: true });
+    });
+  });
+
+  $("s-quiz").querySelectorAll("[data-slider-pick]").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      const key = btn.getAttribute("data-q");
+      const value = Number(btn.getAttribute("data-slider-pick"));
+      state.answers[key] = value;
+      state.sliderTouched[key] = true;
+      renderStep({ preserveScroll: true });
     });
   });
 
@@ -720,6 +742,11 @@ function bindStep(){
     };
     input.addEventListener("input", mark);
     input.addEventListener("change", mark);
+    input.addEventListener("pointerdown", mark);
+    input.addEventListener("click", mark);
+    input.addEventListener("keydown", (e) => {
+      if (["ArrowLeft","ArrowRight","ArrowUp","ArrowDown","Home","End","PageUp","PageDown"].includes(e.key)) mark();
+    });
   });
 
   $("s-quiz").querySelectorAll("[data-rank]").forEach((btn) => {
@@ -730,7 +757,7 @@ function bindStep(){
       if (at >= 0) ranked.splice(at, 1);
       else if (ranked.length < 3) ranked.push(value);
       state.answers.top3_audiences = ranked;
-      renderStep();
+      renderStep({ preserveScroll: true });
     });
   });
   $("s-quiz").querySelectorAll("[data-unrank]").forEach((btn) => {
@@ -738,7 +765,7 @@ function bindStep(){
       const ranked = (state.answers.top3_audiences || []).slice();
       ranked.splice(Number(btn.getAttribute("data-unrank")), 1);
       state.answers.top3_audiences = ranked;
-      renderStep();
+      renderStep({ preserveScroll: true });
     });
   });
 }
