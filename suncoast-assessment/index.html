@@ -267,11 +267,11 @@
   <section class="screen on" id="s-intro" aria-labelledby="introTitle">
     <div class="eyebrow">Suncoast Center × Skyway Media</div>
     <h1 id="introTitle">Help us <em>elevate</em> how Pinellas meets Suncoast.</h1>
-    <p class="lede">This stakeholder assessment builds on the completed October 2026 brand archetype: Caregiver at the core, with Magician and Everyman as the twin influences. We are not rediscovering who Suncoast is. We are asking how that identity should look, sound, and welcome people next.</p>
+    <p class="lede">This short survey is for Board members, staff, and partners. We already know who Suncoast is. We want your view on how Suncoast should look, sound, and welcome people.</p>
     <p class="lede">Seven short sections. About 10–15 minutes. Your answers stay with Skyway Media and the Suncoast team.</p>
     <div class="card">
       <h3>Where good changes happen.</h3>
-      <p class="hint">A Caregiver’s hands. A neighbor’s open door. Serving Pinellas County since 1944.</p>
+      <p class="hint">Serving Pinellas County since 1944.</p>
     </div>
     <div class="nav">
       <span></span>
@@ -341,9 +341,9 @@ const COLOR_SPECTRUM = [
 const SECTIONS = [
   {id:1, label:"Who's answering"},
   {id:2, label:"Seen now"},
-  {id:3, label:"Voice"},
-  {id:4, label:"Visual"},
-  {id:5, label:"Family"},
+  {id:3, label:"How we sound"},
+  {id:4, label:"Look & feel"},
+  {id:5, label:"Related programs"},
   {id:6, label:"Website"},
   {id:7, label:"Last word"}
 ];
@@ -406,20 +406,20 @@ const STEPS = [
     ]
   },
   {
-    id:"voice-dials", section:3, title:"Personality and voice",
-    intro:"The archetype is already set. These dials tell us how far to lean. 1 is the left side, 5 is the right.",
+    id:"voice-dials", section:3, title:"How Suncoast should sound",
+    intro:"Pick where you think Suncoast belongs on each scale when talking to the community (1 is the left side, 5 is the right).",
     questions:[
-      {key:"slider_neighbor_institution", type:"slider", n:"10", label:"Where should the voice sit?", left:"Neighbor", right:"Institution"},
-      {key:"slider_plain_clinical", type:"slider", n:"11", label:"How plain should the language be?", left:"Plain-spoken", right:"Clinical"},
-      {key:"slider_calm_urgent", type:"slider", n:"12", label:"What energy should people feel?", left:"Calm", right:"Urgent"},
-      {key:"slider_specific_inspirational", type:"slider", n:"13", label:"What kind of proof should we use?", left:"Specific stories", right:"Inspirational lines"},
-      {key:"slider_warm_straight_vs_soft", type:"slider", n:"14", label:"How should warmth and truth sit together?", left:"Warm but straight about the truth", right:"Soft and reassuring"},
-      {key:"slider_credentials_quiet_vs_upfront", type:"slider", n:"15", label:"How should credentials show up?", left:"Credentials said quietly", right:"Credentials up front"}
+      {key:"slider_neighbor_institution", type:"slider", n:"10", label:"How should Suncoast sound to the community?", left:"Friendly neighbor", right:"Formal organization"},
+      {key:"slider_plain_clinical", type:"slider", n:"11", label:"How everyday should our wording be?", left:"Simple, everyday words", right:"Clinical or medical terms"},
+      {key:"slider_calm_urgent", type:"slider", n:"12", label:"What pace or energy should our messages have?", left:"Calm and steady", right:"Urgent and action-focused"},
+      {key:"slider_specific_inspirational", type:"slider", n:"13", label:"What moves people most when we talk about our work?", left:"Real, specific stories", right:"Big-picture, inspirational messages"},
+      {key:"slider_warm_straight_vs_soft", type:"slider", n:"14", label:"How direct should we be when talking about hard topics?", left:"Warm, honest, and straightforward", right:"Gentle and reassuring"},
+      {key:"slider_credentials_quiet_vs_upfront", type:"slider", n:"15", label:"How prominently should we highlight our licenses, awards, and credentials?", left:"Mentioned quietly in the background", right:"Highlighted front and center"}
     ]
   },
   {
-    id:"voice-lines", section:3, title:"Lines that sound like Suncoast",
-    intro:"These lines come from the October archetype report.",
+    id:"voice-lines", section:3, title:"Phrases that sound like Suncoast",
+    intro:"Read these sample lines and pick the ones that feel most natural for Suncoast.",
     questions:[
       {key:"voice_line_pick", type:"single", n:"16", label:"Which line sounds most like Suncoast?", cards:true, options:[
         {value:"A welcoming", title:"A · Welcoming", sub:"You don't need a referral, a diagnosis, or a reason. You need to come in."},
@@ -427,7 +427,7 @@ const STEPS = [
         {value:"C transformative", title:"C · Transformative", sub:"Six months ago she couldn't get her son to school. Last week she chaired the parent group."},
         {value:"D straight", title:"D · Straight", sub:"Here is what the first visit looks like, what it costs, and what we'll ask you. No surprises."}
       ]},
-      {key:"front_door_pick", type:"single", n:"17", label:"Which front-door line should people see first?", cards:true, options:[
+      {key:"front_door_pick", type:"single", n:"17", label:"Which headline should greet visitors first on our website?", cards:true, options:[
         {value:"Every age. Every challenge. One door. If you live in Pinellas, it's open to you.", title:"Every age. Every challenge. One door.", sub:"If you live in Pinellas, it's open to you."},
         {value:"Everyone welcome. Good change inside.", title:"Everyone welcome. Good change inside."},
         {value:"Every age. Every challenge. One door, and it is open.", title:"Every age. Every challenge. One door, and it is open."},
@@ -441,49 +441,49 @@ const STEPS = [
       ]},
       {key:"words_miss_mark", type:"multi", n:"18b", label:"Which words or ideas miss the mark?", hint:"Pick up to 3.", max:3, pills:true, options:[
         "Compassionate care as the lead line","Your path to healing starts here","Hope and better tomorrows",
-        "Clinical jargon","Miracle language","Intake-form cold",
-        "Trophy-wall credentials","Soft reassurance that skips the truth","Eligibility first"
+        "Clinical jargon","Miracle language","Cold, form-like language",
+        "Leading with awards and credentials","Soft reassurance that skips the truth","Focusing on eligibility rules first"
       ]}
     ]
   },
   {
     id:"visual", section:4, title:"Visual direction and heritage",
-    intro:"Keep what people already recognize. Then tell us how far the look should evolve.",
+    intro:"Tell us what people already recognize that we should keep—and how you'd like Suncoast to look going forward.",
     questions:[
       {key:"must_stay", type:"multi", n:"19", label:"What must stay recognizable?", hint:"Choose all that apply.", pills:true, options:[
         "The name Suncoast Center","The butterfly","The sun","The tagline","Cobalt, marigold, and sand"
       ]},
-      {key:"evolution_scale", type:"slider", n:"20", label:"How far should the look evolve while those stay?", left:"Keep very close", right:"Clearly elevated, still carrying butterfly, sun, and name"},
+      {key:"evolution_scale", type:"slider", n:"20", label:"How much should our overall look evolve while keeping those recognizable pieces?", left:"Keep very close to today", right:"Noticeably elevated, still carrying the butterfly, sun, and name"},
       {key:"visual_direction", type:"single", n:"21", label:"Which visual direction feels most like Suncoast?", cards:true, options:[
-        {value:"A The open house", title:"A · The open house", sub:"A warm sand field, cobalt type, marigold as light. Photographed in real Pinellas rooms. Signage that reads like a front porch."},
-        {value:"B Metamorphosis", title:"B · Metamorphosis", sub:"Good changes, made visible. Refine the butterfly already on the buildings, with cobalt-to-marigold light."},
-        {value:"C Civic modern", title:"C · Civic modern", sub:"Cobalt and white, a confident grid, marigold as a thin rule. The trusted institution, lightly worn."},
-        {value:"A mix", title:"A mix", sub:"Tell us which parts of each direction should travel together."}
+        {value:"A The open house", title:"A · The open house", sub:"Warm, welcoming colors with real photos of Pinellas people and spaces—feeling as inviting as a neighbor's front porch."},
+        {value:"B Metamorphosis", title:"B · Metamorphosis", sub:"A refined, elevated butterfly and bright, hopeful colors that visibly show positive change."},
+        {value:"C Civic modern", title:"C · Civic modern", sub:"Clean, crisp, and structured—feeling like a polished, trusted community institution."},
+        {value:"A mix", title:"A mix", sub:"A blend of more than one direction—tell us below which parts you'd combine."}
       ]},
       {key:"visual_direction_mix_note", type:"textarea", n:"21b", label:"If you chose a mix, what should the blend include?", required:false, showIf:{key:"visual_direction", value:"A mix"}},
-      {key:"colors_feel", type:"multi", n:"22a", label:"Which colors feel like Suncoast?", hint:"Choose all that apply from the full spectrum. A color picked here is cleared from the off-table list.", swatches:true, writeIn:true, options:COLOR_SPECTRUM},
-      {key:"colors_off_table", type:"multi", n:"22b", label:"Which colors should stay off the table?", hint:"Choose all that apply from the same spectrum. A color picked here is cleared from the Suncoast list.", swatches:true, writeIn:true, options:COLOR_SPECTRUM},
-      {key:"imagery_style", type:"single", n:"23", label:"What imagery should the brand use?", options:[
-        "Real people and real Pinellas rooms","Illustrated / graphic","A mix"
+      {key:"colors_feel", type:"multi", n:"22a", label:"Looking ahead, which colors would you love to see Suncoast use?", hint:"Think about the future look of Suncoast—not just what we use today. Choose all that apply (picking a color here clears it from the avoid list).", swatches:true, writeIn:true, options:COLOR_SPECTRUM},
+      {key:"colors_off_table", type:"multi", n:"22b", label:"Looking ahead, which colors should we avoid?", hint:"Choose all that apply from the same spectrum (picking a color here clears it from the list above).", swatches:true, writeIn:true, options:COLOR_SPECTRUM},
+      {key:"imagery_style", type:"single", n:"23", label:"What kind of visuals should we use on our website and materials?", options:[
+        "Real people and real Pinellas spaces","Illustrated or graphic artwork","A mix of both"
       ]}
     ]
   },
   {
-    id:"family", section:5, title:"Brand family",
-    intro:"Zero Suicide of Pinellas and Art Heals sit near Suncoast. How close should they feel?",
+    id:"family", section:5, title:"Suncoast Center, Zero Suicide & Art Heals",
+    intro:"Zero Suicide of Pinellas and Art Heals are closely connected to Suncoast Center. Tell us how closely you think they should look and feel connected.",
     questions:[
-      {key:"zero_suicide_relation", type:"single", n:"24", label:"How should Zero Suicide of Pinellas relate to Suncoast?", options:[
-        "Same family, own name","Closely related but more distinct","Mostly independent"
+      {key:"zero_suicide_relation", type:"single", n:"24", label:"How closely should Zero Suicide of Pinellas look and feel connected to Suncoast Center?", options:[
+        "Clearly part of the same family, with its own name","Visually related, but more distinct","Mostly separate and independent"
       ]},
-      {key:"art_heals_feel", type:"single", n:"25", label:"How should Art Heals feel?", options:[
-        "Wears the elevated Suncoast brand",
-        "Own festive look, clearly hosted by Suncoast",
+      {key:"art_heals_feel", type:"single", n:"25", label:"How should Art Heals look and feel?", options:[
+        "Matches the elevated Suncoast Center look",
+        "Its own festive event look, clearly hosted by Suncoast",
         "Not sure yet"
       ]},
-      {key:"brand_family_ties", type:"multi", n:"26", label:"What makes them feel like family?", hint:"Choose all that apply.", pills:true, other:true, options:[
-        "A shared Pinellas mission","Suncoast as the host and convener",
-        "Shared cobalt, marigold, and sand","The butterfly or the sun",
-        "Distinct names for distinct work","A warm, plain-spoken voice","Other"
+      {key:"brand_family_ties", type:"multi", n:"26", label:"What should connect Suncoast Center, Zero Suicide of Pinellas, and Art Heals so people can tell they belong together?", hint:"Choose all that apply.", pills:true, other:true, options:[
+        "A shared Pinellas community mission","Suncoast clearly named as the host",
+        "Shared colors","Shared symbols (like the butterfly or sun)",
+        "Distinct names for distinct programs","The same warm, plain-spoken tone","Other"
       ]}
     ]
   },
@@ -491,7 +491,7 @@ const STEPS = [
     id:"website", section:6, title:"Website and community priorities",
     intro:"A first-time visitor should find the right door quickly.",
     questions:[
-      {key:"top3_audiences", type:"rank", n:"27", label:"Who must find the right door fastest?", hint:"Rank your top 3.", options:[
+      {key:"top3_audiences", type:"rank", n:"27", label:"When someone visits our website, who needs to find what they're looking for fastest?", hint:"Rank your top 3.", options:[
         "A person in crisis tonight",
         "A parent or family looking for help",
         "Someone seeking therapy or recovery support",
